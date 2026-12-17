@@ -222,7 +222,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section id="projets">
     <div class="wrap">
       <div class="section-head">
-        <h2>Projets</h2>
+        <h2>Projets où j'ai participé</h2>
         <!-- <p class="note">Exemples et illustrations à remplacer par vos réalisations</p> -->
       </div>
       <nav class="cats" aria-label="Catégories de projets">
@@ -241,8 +241,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </figure>
             <div class="meta"><h4>Earnivers VR</h4><span class="year">2026</span></div>
             <p>Developement d'un system de dectection de le vue d'un joueur avec le system d'eye tracking d'un casque vr</p>
-            <ul class="tags"><li>EU5</li><li>Bleuprint</li><li>VR</li></ul>
-            <a class="p-link" href="https://example.com">Voir le projet</a>
+            <ul class="tags"><li>UE5</li><li>Bleuprint</li><li>VR</li></ul>
+            <a class="p-link" href="https://earniverse.io/">Voir le projet</a>
           </article>
         </div>
       </div>
@@ -254,8 +254,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <img src="assets/alcyone.webp" alt="alternatetext">
             <div class="meta"><h4>Alcyone</h4><span class="year">2025</span></div>
             <p>Un jeu de simulation où le joueur est un pilote de zeppelin, qui est réquisitionné pour ramené des soldats blessé de guerre.</p>
-            <ul class="tags"><li>EU5</li><li>Bleuprint</li><li>Game Design</li></ul>
-            <a class="p-link" href="https://sous-titrer.itch.io/alcyone?secret=Gr2002a3auSW7GwMvv1FP8EtLE">Voir le projet</a>
+            <ul class="tags"><li>UE5</li><li>Bleuprint</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/alcyone">Voir le projet</a>
           </article>
 
           <article class="proj">
@@ -305,22 +305,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="grid">
           <article class="proj">
             <figure class="cover">
-              <img src="assets/jam19.webp" alt="alternatetext">
+              <img src="assets/piper.webp" alt="alternatetext">
             </figure>
-            <div class="meta"><h4>Sorcier et boule de Crystal</h4><span class="year">2025</span></div>
-            <p>inspirer des jeux'Mario VS. Donkey kong, c'est un jeu où le joueur doit guider le sorcier pour retrouver sa boule de Crystal.</p>
-            <ul class="tags"><li>Jam</li><li>Unity</li><li>C#</li><li>Game Design</li></ul>
-            <a class="p-link" href="https://sous-titrer.itch.io/wizard-and-crystal-ball">Voir le projet</a>
+            <div class="meta"><h4>Pipe Bender</h4><span class="year">2025</span></div>
+            <p>Un jeu type arcade où le joueur est un plombier qui doit répare le plus de tuyaux en les tordant avec ses main.</p>
+            <ul class="tags"><li>Jam</li><li>UE5</li><li>Bleuprint</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/piper">Voir le projet</a>
           </article>
 
           <article class="proj">
             <figure class="cover">
-              <img src="assets/piper.webp" alt="alternatetext">
+              <img src="assets/jam19.webp" alt="alternatetext">
             </figure>
-            <div class="meta"><h4>Pipe Bender</h4><span class="year">2023</span></div>
-            <p>Un jeu type arcade où le joueur est un plombier qui doit répare le plus de tuyaux en les tordant avec ses main.</p>
-            <ul class="tags"><li>Jam</li><li>UE5</li><li>Bleuprint</li><li>Game Design</li></ul>
-            <a class="p-link" href="https://sous-titrer.itch.io/piper">Voir le projet</a>
+            <div class="meta"><h4>Sorcier et boule de Crystal</h4><span class="year">2023</span></div>
+            <p>inspirer des jeux'Mario VS. Donkey kong, c'est un jeu où le joueur doit guider le sorcier pour retrouver sa boule de Crystal.</p>
+            <ul class="tags"><li>Jam</li><li>Unity</li><li>C#</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/wizard-and-crystal-ball">Voir le projet</a>
           </article>
 
           <article class="proj">
@@ -358,7 +358,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
         <div class="skills">
           <div><h3>Centres d’intérêt</h3><ul><li>Histoire du Jeu vidéo</li><li>Codage</li><li>Stop motion</li><li>Traduction de jeux</li><li>Animation</li></ul></div>
-          <div><h3>Compétences techniques</h3><ul><li>Unity</li><li>Blender</li><li>Unreal Engine 5</li><li>Big DATA SQL / NO SQL</li><li>C++, C#</li></ul></div>
+          <div><h3>Compétences techniques</h3><ul><li>Unity</li><li>Blender</li><li>Unreal Engine 5</li><li>Big DATA SQL / NO SQL</li><li>C++</li><li>C#</li></ul></div>
           <div><h3>Soft Skills</h3><ul><li>Curiosité technique</li><li>Esprit logique</li><li>Adaptabilité</li><li>Esprit d’initiative</li></ul></div>
         </div>
       </div>
@@ -394,6 +394,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 (function () {
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme");
+  root.dataset.theme = "dark"
   function current() {
     if (root.dataset.theme) return root.dataset.theme;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
