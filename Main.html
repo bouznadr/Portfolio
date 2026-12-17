@@ -1,0 +1,463 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rayane DOMENECH</title>
+<meta name="claude:search" content="Portfolio en une page d'une designer et développeuse front-end : présentation, six projets illustrés répartis en trois catégories (sites web, applications, systèmes de design), compétences, parcours et coordonnées avec bouton pour copier l'e-mail. Un filtre permet de n'afficher qu'une catégorie. Mode clair et sombre, lisible sur téléphone. Les textes et illustrations sont des exemples à remplacer. Aussi appelé site personnel ou CV en ligne.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: colonne unique de 1080px, titres typographiques très grands, projets regroupés en trois catégories, chacune avec ses illustrations. */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --fg: #11151b;
+  --muted: #566170;
+  --line: #d8dde4;
+  --accent: #3a3df0;
+  --accent-fg: #ffffff;
+  --accent-soft: #e4e5fd;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1217; --surface: #161b22; --fg: #edf0f4; --muted: #9ba6b3;
+    --line: #262d37; --accent: #939fff; --accent-fg: #0e1217; --accent-soft: #232846;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1217; --surface: #161b22; --fg: #edf0f4; --muted: #9ba6b3;
+  --line: #262d37; --accent: #939fff; --accent-fg: #0e1217; --accent-soft: #232846;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 10;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* En-tête */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; flex-wrap: wrap; padding-block: 0.7rem; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; align-items: center; gap: 1.1rem; font-size: 0.9rem; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--fg); }
+.theme {
+  font: inherit; font-size: 0.8rem; font-family: var(--mono);
+  background: transparent; color: var(--fg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer;
+}
+.theme:hover { border-color: var(--fg); }
+
+/* Accueil */
+.hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin: 0 0 1.5rem; }
+.status { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--fg); background: var(--accent-soft); padding: 0.25rem 0.75rem; border-radius: 999px; }
+.status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.3rem, 7.2vw, 5.2rem); line-height: 1.02; letter-spacing: -0.035em;
+  margin: 0; max-width: 17ch; text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 52ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted); margin: 1.75rem 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  font: inherit; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+  padding: 0.7rem 1.25rem; border-radius: 8px; border: 1px solid var(--fg);
+  color: var(--fg); background: transparent;
+}
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); color: var(--accent-fg); }
+
+/* Sections */
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -0.025em; line-height: 1.1; margin: 0; }
+.note { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0; }
+
+/* Projets */
+.cats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.5rem; }
+.cat-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--fg);
+  padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+}
+.cat-btn:hover { border-color: var(--fg); }
+.cat-btn span { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.cat-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cat-btn[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+.cat { margin-top: 3.25rem; }
+.cat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-bottom: 0.9rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.cat-head h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+.cat-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
+.proj { min-width: 0; }
+.cover { margin: 0 0 1rem; }
+.cover svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.meta { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
+.proj h4 { font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.65rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+.year { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.proj p { margin: 0 0 1rem; color: var(--muted); max-width: 56ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.tags li { font-family: var(--mono); font-size: 0.75rem; padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.p-link { font-weight: 600; font-size: 0.92rem; color: var(--accent); text-underline-offset: 3px; }
+
+/* Transition entre catégories */
+.cat { transition: opacity 0.18s ease, transform 0.18s ease; }
+.cat.leaving { opacity: 0; transform: translateY(8px); }
+@keyframes cat-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cat.entering .cat-head, .cat.entering .proj { animation: cat-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.cat.entering .proj:nth-child(2) { animation-delay: 0.08s; }
+
+/* Illustrations : elles suivent les thèmes grâce aux variables */
+.cv-bg { fill: var(--accent-soft); }
+.cv-surf { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.cv-line { fill: var(--line); }
+.cv-ink { fill: var(--fg); }
+.cv-acc { fill: var(--accent); }
+.cv-mute { fill: var(--muted); }
+.cv-stroke { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cv-ring { fill: none; stroke: var(--line); stroke-width: 12; }
+.cv-arc { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; }
+.cv-wave { fill: none; stroke: var(--surface); stroke-width: 5; stroke-linecap: round; }
+.cv-out { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; }
+
+/* À propos */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4rem; }
+.about p { margin: 0 0 1rem; max-width: 56ch; }
+.about p.big { font-size: 1.2rem; color: var(--fg); }
+.skills { display: grid; gap: 1.5rem; align-content: start; }
+.skills h3 { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.5rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
+.skills li { padding: 0.25rem 0.7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.92rem; }
+
+/* Parcours */
+.timeline { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.row dt { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); padding-top: 0.2rem; }
+.row dd { margin: 0; min-width: 0; }
+.row strong { font-weight: 600; }
+.row span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+/* Contact */
+.contact { text-align: left; }
+.mail {
+  display: inline-block; font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+  font-size: clamp(1.4rem, 6.2vw, 3.6rem); overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em;
+  text-decoration-color: var(--accent); user-select: all;
+}
+.contact .actions { margin-top: 1.75rem; }
+.copied { font-family: var(--mono); font-size: 0.82rem; color: var(--accent); align-self: center; min-height: 1.2em; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.links a { color: var(--muted); text-underline-offset: 3px; }
+.links a:hover { color: var(--fg); }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+
+@media (max-width: 720px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cat { transition: none; }
+  .cat.entering .cat-head, .cat.entering .proj { animation: none; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Rayane DOMENECH</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Changer de thème">Thème</button>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="wrap hero">
+    <p class="eyebrow">
+      <!-- <span class="status">Disponible dès janvier 2027</span> -->
+      <span>Dévelopeur Programmeur, Paris</span>
+    </p>
+    <h1>Je dévelope des Jeux, Applis et plein d'autre choses</h1>
+    <p class="lede"></p>
+    <!-- <p class="lede">C++, C#, Python, JavaScript</p> -->
+    <div class="actions">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+  </div>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projets</h2>
+        <!-- <p class="note">Exemples et illustrations à remplacer par vos réalisations</p> -->
+      </div>
+      <nav class="cats" aria-label="Catégories de projets">
+        <!-- <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">Tous <span>6</span></button> -->
+        <button class="cat-btn" type="button" data-cat="pro" aria-pressed="true">Pro <span>1</span></button>
+        <button class="cat-btn" type="button" data-cat="ecole" aria-pressed="false">Étudiant <span>5</span></button>
+        <button class="cat-btn" type="button" data-cat="perso" aria-pressed="false">Personnel <span>3</span></button>
+      </nav>
+
+      <div class="cat" id="pro">
+        <div class="cat-head"><h3>Projets Pro</h3><p></p></div>
+        <div class="grid">
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/earniverse.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Earnivers VR</h4><span class="year">2026</span></div>
+            <p>Developement d'un system de dectection de le vue d'un joueur avec le system d'eye tracking d'un casque vr</p>
+            <ul class="tags"><li>EU5</li><li>Bleuprint</li><li>VR</li></ul>
+            <a class="p-link" href="https://example.com">Voir le projet</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="cat" id="ecole" hidden>
+        <div class="cat-head"><h3>Projets Étudiant</h3><p></p></div>
+        <div class="grid">
+          <article class="proj">
+            <img src="assets/alcyone.webp" alt="alternatetext">
+            <div class="meta"><h4>Alcyone</h4><span class="year">2025</span></div>
+            <p>Un jeu de simulation où le joueur est un pilote de zeppelin, qui est réquisitionné pour ramené des soldats blessé de guerre.</p>
+            <ul class="tags"><li>EU5</li><li>Bleuprint</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/alcyone?secret=Gr2002a3auSW7GwMvv1FP8EtLE">Voir le projet</a>
+          </article>
+
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/robo.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>R.O.B.O. (Rise Out, Break Out)</h4><span class="year">2026</span></div>
+            <p>Un jeu où le joueur est dans le rôle d’un robot qui a gagné une conscience et qui essaye de s'enfuire du vaisseau où il est enfermé à cause de cette nouvelle conscience.</p>
+            <ul class="tags"><li>UE5</li><li>Bleuprint</li></ul>
+            <!-- <a class="p-link" href="https://example.com">Voir le projet</a> -->
+          </article>
+		  
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/punch.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Press Space To Punch</h4><span class="year">2024</span></div>
+            <p>Déveloper en solo</p> <p>Un “one button game” où le joueur doit appuyer sur Espace pour frapper ses adversaires.</p>
+            <ul class="tags"><li>Unity</li><li>Bolt</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/press-space-to-punch">Voir le projet</a>
+          </article>
+
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/burden.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Burden</h4><span class="year">2024</span></div>
+            <p>Un jeu où le joueur est dans le rôle d’une personne atteinte d'une grande anxiété attaquant sa santé mentale, cherchant à rester sain d’esprit.</p>
+            <ul class="tags"><li>UE5</li><li>Bleuprint</li></ul>
+            <!-- <a class="p-link" href="https://example.com">Voir le projet</a> -->
+          </article>
+
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/WOTF.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Wrath of the forsaken</h4><span class="year">2023</span></div>
+            <p>Un jeux type metroivania où on contrôle un golem cherchant a fuir la Mort</p>
+            <ul class="tags"><li>Unity</li><li>Bolt</li></ul>
+            <!-- <a class="p-link" href="https://example.com">Voir le projet</a> -->
+          </article>
+        </div>
+      </div>
+
+      <div class="cat" id="perso" hidden>
+        <div class="cat-head"><h3>Projets Personnel</h3><p></p></div>
+        <div class="grid">
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/jam19.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Sorcier et boule de Crystal</h4><span class="year">2025</span></div>
+            <p>inspirer des jeux'Mario VS. Donkey kong, c'est un jeu où le joueur doit guider le sorcier pour retrouver sa boule de Crystal.</p>
+            <ul class="tags"><li>Jam</li><li>Unity</li><li>C#</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/wizard-and-crystal-ball">Voir le projet</a>
+          </article>
+
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/piper.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Pipe Bender</h4><span class="year">2023</span></div>
+            <p>Un jeu type arcade où le joueur est un plombier qui doit répare le plus de tuyaux en les tordant avec ses main.</p>
+            <ul class="tags"><li>Jam</li><li>UE5</li><li>Bleuprint</li><li>Game Design</li></ul>
+            <a class="p-link" href="https://sous-titrer.itch.io/piper">Voir le projet</a>
+          </article>
+
+          <article class="proj">
+            <figure class="cover">
+              <img src="assets/kassbik.webp" alt="alternatetext">
+            </figure>
+            <div class="meta"><h4>Casse-Brique</h4><span class="year">2026</span></div>
+            <p>Un jeu de Casse-Brique refait en C++</p>
+            <ul class="tags"><li>C++</li></ul>
+            <a class="p-link" href="https://github.com/bouznadr/Casse-brique/releases/download/1.0/release.zip">Voir le projet</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="parcours">
+    <div class="wrap">
+      <div class="section-head"><h2>Parcours</h2></div>
+      <dl class="timeline">
+        <div class="row"><dt>2026</dt><dd><strong>Stage - Earniverse Developeur VR</strong><span>Dévelopement d’un systeme de watch time d’object clé par le joueur dans un environement 3D</span></dd></div>
+        <div class="row"><dt>2025 à 2027</dt><dd><strong>Étude - Gaming Campus</strong><span>Étude en programmation et gestion de base de donné Big Data</span></dd></div>
+        <div class="row"><dt>2023 à 2025</dt><dd><strong>Étude - LISAA Animation & Jeu Vidéo</strong><span>Étude en Game Design et programmation</span></dd></div>
+      </dl>
+    </div>
+  </section>
+  
+<section id="a-propos">
+    <div class="wrap">
+      <div class="section-head"><h2>À propos</h2></div>
+      <div class="about">
+        <div>
+          <p class="big">Lorsque j’ai reçu ma première console de jeux, j'ai rapidement développé une passion pour l’exploration de mes jeux. Mais ma curiosité ne s'est pas arrêtée là. Je me suis aussi interrogé sur le fonctionnement des jeux vidéo en eux-mêmes : qu'y a-t-il derrière cette interface ? Comment le personnage réagit aux commandes ? De quoi est constituer un jeu vidéo pour fonctionner ? C’est en cherchant à percer ces mystères que j'ai fini par me lancer dans des études en <b>Game Design spécialité en programmation<b/>.</p>
+        </div>
+        <div class="skills">
+          <div><h3>Centres d’intérêt</h3><ul><li>Histoire du Jeu vidéo</li><li>Codage</li><li>Stop motion</li><li>Traduction de jeux</li><li>Animation</li></ul></div>
+          <div><h3>Compétences techniques</h3><ul><li>Unity</li><li>Blender</li><li>Unreal Engine 5</li><li>Big DATA SQL / NO SQL</li><li>C++, C#</li></ul></div>
+          <div><h3>Soft Skills</h3><ul><li>Curiosité technique</li><li>Esprit logique</li><li>Adaptabilité</li><li>Esprit d’initiative</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="section-head"><h2>Contact</h2></div>
+      <p class="lede" style="margin-top:0">Un projet, une question ou une mission à proposer ? Écrivez-moi.</p>
+      <a class="mail" id="mail" href="mailto:rayane.domenech14@gmail.com">rayane.domenech14@gmail.com</a>
+      <div class="actions">
+        <button class="btn primary" id="copy" type="button">Copier l'adresse</button>
+        <span class="copied" id="copied" role="status"></span>
+      </div>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/rayane-domenech-72a117279/">LinkedIn</a></li>
+        <li><a href="https://github.com/bouznadr">GitHub</a></li>
+        <li><a href="https://sous-titrer.itch.io/">Itch.io</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rayane DOMENECH</span>
+    <span>Paris, France</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme");
+  function current() {
+    if (root.dataset.theme) return root.dataset.theme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function label() { themeBtn.textContent = current() === "dark" ? "Clair" : "Sombre"; }
+  themeBtn.addEventListener("click", function () {
+    root.dataset.theme = current() === "dark" ? "light" : "dark";
+    label();
+  });
+  label();
+
+  var copyBtn = document.getElementById("copy");
+  var mail = document.getElementById("mail");
+  var msg = document.getElementById("copied");
+  copyBtn.addEventListener("click", function () {
+    var text = mail.textContent.trim();
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(mail);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      msg.textContent = "Adresse sélectionnée, copiez-la.";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        msg.textContent = "Adresse copiée";
+        setTimeout(function () { msg.textContent = ""; }, 2500);
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".cat-btn");
+  var cats = document.querySelectorAll(".cat");
+  var timer;
+  function show(id) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var visible = [];
+    cats.forEach(function (c) { if (!c.hidden) visible.push(c); });
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === id)); });
+    function apply() {
+      cats.forEach(function (c) {
+        var hide = id !== "all" && c.id !== id;
+        c.classList.remove("leaving", "entering");
+        c.hidden = hide;
+        if (!hide && !reduce) {
+          void c.offsetWidth;
+          c.classList.add("entering");
+        }
+      });
+    }
+    clearTimeout(timer);
+    if (reduce || !visible.length) { apply(); return; }
+    visible.forEach(function (c) { c.classList.add("leaving"); });
+    timer = setTimeout(apply, 180);
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.cat); });
+  });
+})();
+</script>
+
+</body></html>
